@@ -11,6 +11,7 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoggingIn => _isLoggingIn;
   String? get loginError => _loginError;
 
+  /// Simulated login method
   Future<bool> login({
     required String username,
     required String password,
@@ -19,7 +20,7 @@ class AuthProvider extends ChangeNotifier {
     _loginError = null;
     notifyListeners();
 
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2)); // simulate network delay
 
     if (username == "demo" && password == "password") {
       _status = AuthStatus.authenticated;
@@ -27,7 +28,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } else {
-      _loginError = "Invalid credentials";
+      _loginError = "Invalid username or password";
       _isLoggingIn = false;
       notifyListeners();
       return false;
