@@ -1,4 +1,4 @@
-import 'package:ecommerce_app/screens/auth/login_screen.dart';
+import 'package:ecommerce_app/screens/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
@@ -19,7 +19,7 @@ class EcommerceApp extends StatelessWidget {
         title: 'Ecommerce App',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
-        home: const LoginScreen(),
+        home: const SplashScreen(),
       ),
     );
   }

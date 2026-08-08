@@ -2,33 +2,48 @@ class UserName {
   final String firstname;
   final String lastname;
 
-  UserName({required this.firstname, required this.lastname});
+  const UserName({required this.firstname, required this.lastname});
 
-  Map<String, dynamic> toJson() {
-    return {'firstname': firstname, 'lastname': lastname};
+  factory UserName.fromJson(Map<String, dynamic> json) {
+    return UserName(
+      firstname: json['firstname'] as String? ?? '',
+      lastname: json['lastname'] as String? ?? '',
+    );
   }
+
+  String get fullName => '$firstname $lastname'.trim();
 }
 
 class UserAddress {
   final String city;
   final String street;
-  final int number;
+  final String number;
   final String zipcode;
 
-  UserAddress({
+  const UserAddress({
     required this.city,
     required this.street,
     required this.number,
     required this.zipcode,
   });
 
-  Map<String, dynamic> toJson() {
-    return {
-      'city': city,
-      'street': street,
-      'number': number,
-      'zipcode': zipcode,
-    };
+  factory UserAddress.fromJson(Map<String, dynamic> json) {
+    return UserAddress(
+      city: json['city'] as String? ?? '',
+      street: json['street'] as String? ?? '',
+      number: '${json['number'] ?? ''}',
+      zipcode: json['zipcode'] as String? ?? '',
+    );
+  }
+
+  String get formatted {
+    final parts = [
+      street,
+      number,
+      city,
+      zipcode,
+    ].where((p) => p.trim().isNotEmpty).join(', ');
+    return parts.isEmpty ? 'No address on file' : parts;
   }
 }
 
@@ -36,27 +51,31 @@ class UserModel {
   final int id;
   final String email;
   final String username;
-  final UserName? name;
+  final UserName name;
   final UserAddress? address;
   final String phone;
 
-  UserModel({
+  const UserModel({
     required this.id,
     required this.email,
     required this.username,
-    this.name,
-    this.address,
+    required this.name,
     required this.phone,
+    this.address,
   });
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'email': email,
-      'username': username,
-      'name': name?.toJson(),
-      'address': address?.toJson(),
-      'phone': phone,
-    };
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
+      id: (json['id'] as num).toInt(),
+      email: json['email'] as String? ?? '',
+      username: json['username'] as String? ?? '',
+      name: json['name'] != null
+          ? UserName.fromJson(json['name'] as Map<String, dynamic>)
+          : const UserName(firstname: '', lastname: ''),
+      address: json['address'] != null
+          ? UserAddress.fromJson(json['address'] as Map<String, dynamic>)
+          : null,
+      phone: json['phone'] as String? ?? '',
+    );
   }
 }
