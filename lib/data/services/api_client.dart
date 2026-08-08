@@ -12,6 +12,7 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
+class ApiClient {
   final http.Client _client;
   static const Duration _timeout = Duration(seconds: 15);
 
@@ -61,13 +62,21 @@ class ApiException implements Exception {
       throw ApiException('Invalid username or password.', statusCode: status);
     }
     if (status == 404) {
-      throw ApiException('The requested resource was not found.', statusCode: status);
+      throw ApiException(
+        'The requested resource was not found.',
+        statusCode: status,
+      );
     }
     if (status >= 500) {
-      throw ApiException('The server is having issues. Please try again later.',
-          statusCode: status);
+      throw ApiException(
+        'The server is having issues. Please try again later.',
+        statusCode: status,
+      );
     }
-    throw ApiException('Something went wrong (code $status).', statusCode: status);
+    throw ApiException(
+      'Something went wrong (code $status).',
+      statusCode: status,
+    );
   }
 
   void dispose() => _client.close();
