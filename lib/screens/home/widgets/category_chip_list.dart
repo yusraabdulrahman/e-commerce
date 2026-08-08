@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Horizontal, scrollable list of category chips. "All" is synthesized
-/// locally (null category) so the provider stays agnostic of UI labels.
 class CategoryChipList extends StatelessWidget {
   final List<String> categories;
   final String? selected;
@@ -27,7 +25,7 @@ class CategoryChipList extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: categories.length + 1,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           if (index == 0) {
             final isSelected = selected == null;

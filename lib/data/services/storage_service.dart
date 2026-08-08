@@ -1,9 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Wraps SharedPreferences so the rest of the app never touches raw
-/// string keys. Handles both the auth session and the cart so a restart
-/// restores exactly where the user left off.
 class StorageService {
   static const String _keyToken = 'auth_token';
   static const String _keyUsername = 'auth_username';

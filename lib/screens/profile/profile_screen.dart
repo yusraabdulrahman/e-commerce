@@ -35,8 +35,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child:
-                const Text('Log out', style: TextStyle(color: AppTheme.error)),
+            child: const Text(
+              'Log out',
+              style: TextStyle(color: AppTheme.error),
+            ),
           ),
         ],
       ),
@@ -96,12 +98,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 user.name.firstname.isNotEmpty
                     ? user.name.firstname[0].toUpperCase()
                     : user.username.isNotEmpty
-                        ? user.username[0].toUpperCase()
-                        : '?',
+                    ? user.username[0].toUpperCase()
+                    : '?',
                 style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700),
+                  color: Colors.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ),
@@ -115,16 +118,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           Center(
-            child: Text('@${user.username}',
-                style: TextStyle(color: Colors.grey.shade600)),
+            child: Text(
+              '@${user.username}',
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
           ),
           const SizedBox(height: 28),
           _InfoTile(
-              icon: Icons.email_outlined, label: 'Email', value: user.email),
+            icon: Icons.email_outlined,
+            label: 'Email',
+            value: user.email,
+          ),
           _InfoTile(
-              icon: Icons.phone_outlined,
-              label: 'Phone',
-              value: user.phone.isEmpty ? 'Not provided' : user.phone),
+            icon: Icons.phone_outlined,
+            label: 'Phone',
+            value: user.phone.isEmpty ? 'Not provided' : user.phone,
+          ),
           _InfoTile(
             icon: Icons.location_on_outlined,
             label: 'Address',
@@ -134,13 +143,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
           OutlinedButton.icon(
             onPressed: () => _logout(context),
             icon: const Icon(Icons.logout, color: AppTheme.error),
-            label:
-                const Text('Log out', style: TextStyle(color: AppTheme.error)),
+            label: const Text(
+              'Log out',
+              style: TextStyle(color: AppTheme.error),
+            ),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
               side: const BorderSide(color: AppTheme.error),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14)),
+                borderRadius: BorderRadius.circular(14),
+              ),
             ),
           ),
         ],
@@ -154,8 +166,11 @@ class _InfoTile extends StatelessWidget {
   final String label;
   final String value;
 
-  const _InfoTile(
-      {required this.icon, required this.label, required this.value});
+  const _InfoTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +183,7 @@ class _InfoTile extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AppTheme.primary.withAlpha((0.08 * 255).round()),
+                color: AppTheme.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, size: 20, color: AppTheme.primary),
@@ -178,13 +193,18 @@ class _InfoTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(label,
-                      style:
-                          TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+                  Text(
+                    label,
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  ),
                   const SizedBox(height: 2),
-                  Text(value,
-                      style: const TextStyle(
-                          fontSize: 14, fontWeight: FontWeight.w600)),
+                  Text(
+                    value,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ],
               ),
             ),

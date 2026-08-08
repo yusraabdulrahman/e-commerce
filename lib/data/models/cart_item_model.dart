@@ -1,5 +1,9 @@
 import 'product_model.dart';
 
+/// A single line in the shopping cart. We store a snapshot of the product
+/// (not just its id) so the cart still renders correctly offline, and so
+/// price/title changes on the server don't retroactively alter a cart
+/// the user already built.
 class CartItem {
   final Product product;
   final int quantity;
@@ -16,9 +20,9 @@ class CartItem {
   }
 
   Map<String, dynamic> toJson() => {
-    'product': product.toJson(),
-    'quantity': quantity,
-  };
+        'product': product.toJson(),
+        'quantity': quantity,
+      };
 
   factory CartItem.fromJson(Map<String, dynamic> json) {
     return CartItem(

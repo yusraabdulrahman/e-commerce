@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
+/// Thrown for any failure talking to the API — network issues, bad
+/// status codes, or unparsable bodies. Repositories catch this and
+/// translate it into UI-friendly messages.
 class ApiException implements Exception {
   final String message;
   final int? statusCode;
@@ -12,6 +15,8 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
+/// Thin wrapper around package:http that centralizes timeouts, error
+/// mapping, and JSON decoding so repositories don't repeat this logic.
 class ApiClient {
   final http.Client _client;
   static const Duration _timeout = Duration(seconds: 15);
@@ -62,21 +67,13 @@ class ApiClient {
       throw ApiException('Invalid username or password.', statusCode: status);
     }
     if (status == 404) {
-      throw ApiException(
-        'The requested resource was not found.',
-        statusCode: status,
-      );
+      throw ApiException('The requested resource was not found.', statusCode: status);
     }
     if (status >= 500) {
-      throw ApiException(
-        'The server is having issues. Please try again later.',
-        statusCode: status,
-      );
+      throw ApiException('The server is having issues. Please try again later.',
+          statusCode: status);
     }
-    throw ApiException(
-      'Something went wrong (code $status).',
-      statusCode: status,
-    );
+    throw ApiException('Something went wrong (code $status).', statusCode: status);
   }
 
   void dispose() => _client.close();

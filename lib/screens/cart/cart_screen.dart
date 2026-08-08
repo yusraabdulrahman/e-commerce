@@ -21,8 +21,10 @@ class CartScreen extends StatelessWidget {
           if (!cart.isEmpty)
             TextButton(
               onPressed: () => _confirmClearCart(context),
-              child:
-                  const Text('Clear', style: TextStyle(color: AppTheme.error)),
+              child: const Text(
+                'Clear',
+                style: TextStyle(color: AppTheme.error),
+              ),
             ),
         ],
       ),
@@ -30,33 +32,31 @@ class CartScreen extends StatelessWidget {
         child: cart.isLoading
             ? const Center(child: CircularProgressIndicator())
             : cart.isEmpty
-                ? EmptyStateWidget(
-                    icon: Icons.shopping_bag_outlined,
-                    title: 'Your cart is empty',
-                    subtitle: 'Browse products and add something you like.',
-                    action: ElevatedButton(
-                      onPressed: () =>
-                          context.read<TabIndexProvider>().setIndex(0),
-                      child: const Text('Start Shopping'),
+            ? EmptyStateWidget(
+                icon: Icons.shopping_bag_outlined,
+                title: 'Your cart is empty',
+                subtitle: 'Browse products and add something you like.',
+                action: ElevatedButton(
+                  onPressed: () => context.read<TabIndexProvider>().setIndex(0),
+                  child: const Text('Start Shopping'),
+                ),
+              )
+            : Column(
+                children: [
+                  Expanded(
+                    child: ListView.separated(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: cart.items.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
+                      itemBuilder: (context, index) {
+                        final item = cart.items[index];
+                        return _CartItemTile(item: item);
+                      },
                     ),
-                  )
-                : Column(
-                    children: [
-                      Expanded(
-                        child: ListView.separated(
-                          padding: const EdgeInsets.all(16),
-                          itemCount: cart.items.length,
-                          separatorBuilder: (_, __) =>
-                              const SizedBox(height: 12),
-                          itemBuilder: (context, index) {
-                            final item = cart.items[index];
-                            return _CartItemTile(item: item);
-                          },
-                        ),
-                      ),
-                      _buildSummary(context, cart),
-                    ],
                   ),
+                  _buildSummary(context, cart),
+                ],
+              ),
       ),
     );
   }
@@ -91,9 +91,10 @@ class CartScreen extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withAlpha((0.06 * 255).round()),
-              blurRadius: 12,
-              offset: const Offset(0, -4)),
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 12,
+            offset: const Offset(0, -4),
+          ),
         ],
       ),
       child: SafeArea(
@@ -104,13 +105,16 @@ class CartScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('${cart.totalItemCount} item(s)',
-                    style:
-                        TextStyle(color: Colors.grey.shade600, fontSize: 13)),
+                Text(
+                  '${cart.totalItemCount} item(s)',
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                ),
                 Text(
                   '\$${cart.totalPrice.toStringAsFixed(2)}',
                   style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w800),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ],
             ),
@@ -118,7 +122,8 @@ class CartScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                    content: Text('Checkout is out of scope for this demo.')),
+                  content: Text('Checkout is out of scope for this demo.'),
+                ),
               ),
               child: const Text('Checkout'),
             ),
@@ -153,8 +158,9 @@ class _CartItemTile extends StatelessWidget {
                   imageUrl: item.product.image,
                   fit: BoxFit.contain,
                   errorWidget: (context, url, error) => const Icon(
-                      Icons.image_not_supported_outlined,
-                      color: Colors.grey),
+                    Icons.image_not_supported_outlined,
+                    color: Colors.grey,
+                  ),
                 ),
               ),
             ),
@@ -168,13 +174,17 @@ class _CartItemTile extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 13, fontWeight: FontWeight.w600),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     '\$${item.product.price.toStringAsFixed(2)}',
                     style: const TextStyle(
-                        fontWeight: FontWeight.w700, color: AppTheme.primary),
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.primary,
+                    ),
                   ),
                 ],
               ),
@@ -208,8 +218,10 @@ class _CartItemTile extends StatelessWidget {
                     minimumSize: const Size(0, 30),
                     padding: EdgeInsets.zero,
                   ),
-                  child: const Text('Remove',
-                      style: TextStyle(color: AppTheme.error, fontSize: 12)),
+                  child: const Text(
+                    'Remove',
+                    style: TextStyle(color: AppTheme.error, fontSize: 12),
+                  ),
                 ),
               ],
             ),

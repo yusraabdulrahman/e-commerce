@@ -5,11 +5,15 @@ import '../data/services/api_client.dart';
 
 enum LoadStatus { initial, loading, success, error }
 
+/// Drives the Home screen: the full product catalogue, the category
+/// list, the currently selected category, and the search query. Filtering
+/// and searching happen client-side against the already-fetched list,
+/// which keeps the UI instant and avoids refetching on every keystroke.
 class ProductProvider extends ChangeNotifier {
   final ProductRepository _repository;
 
   ProductProvider({ProductRepository? repository})
-    : _repository = repository ?? ProductRepository();
+      : _repository = repository ?? ProductRepository();
 
   LoadStatus _status = LoadStatus.initial;
   String? _errorMessage;

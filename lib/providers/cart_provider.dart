@@ -3,11 +3,15 @@ import '../data/models/cart_item_model.dart';
 import '../data/models/product_model.dart';
 import '../data/repositories/cart_repository.dart';
 
+/// Owns the shopping cart end-to-end: in-memory state for the UI, and
+/// persistence to disk so the cart survives an app restart. Every
+/// mutation updates memory first (instant UI feedback) then writes
+/// through to storage.
 class CartProvider extends ChangeNotifier {
   final CartRepository _repository;
 
   CartProvider({CartRepository? repository})
-    : _repository = repository ?? CartRepository();
+      : _repository = repository ?? CartRepository();
 
   List<CartItem> _items = [];
   bool _isLoading = true;
@@ -53,9 +57,7 @@ class CartProvider extends ChangeNotifier {
   Future<void> incrementQuantity(int productId) async {
     final index = _items.indexWhere((i) => i.product.id == productId);
     if (index < 0) return;
-    _items[index] = _items[index].copyWith(
-      quantity: _items[index].quantity + 1,
-    );
+    _items[index] = _items[index].copyWith(quantity: _items[index].quantity + 1);
     notifyListeners();
     await _persist();
   }

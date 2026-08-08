@@ -46,9 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Fake Store'),
-      ),
+      appBar: AppBar(title: const Text('Style Store')),
       body: SafeArea(
         child: Column(
           children: [
@@ -87,7 +85,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildBody(BuildContext context, ProductProvider provider, double width) {
+  Widget _buildBody(
+    BuildContext context,
+    ProductProvider provider,
+    double width,
+  ) {
     switch (provider.status) {
       case LoadStatus.initial:
       case LoadStatus.loading:

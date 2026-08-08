@@ -6,11 +6,6 @@ import '../cart/cart_screen.dart';
 import '../profile/profile_screen.dart';
 import 'home_screen.dart';
 
-/// Root scaffold of the authenticated app: three tabs sharing a single
-/// bottom navigation bar, with a live cart-count badge. The active tab
-/// lives in [TabIndexProvider] so other screens (e.g. an empty-cart
-/// "Start Shopping" button) can switch tabs without needing a reference
-/// to this widget's state.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -19,11 +14,7 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  static const _tabs = [
-    HomeScreen(),
-    CartScreen(),
-    ProfileScreen(),
-  ];
+  static const _tabs = [HomeScreen(), CartScreen(), ProfileScreen()];
 
   @override
   void initState() {

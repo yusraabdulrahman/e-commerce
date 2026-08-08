@@ -37,12 +37,9 @@ class UserAddress {
   }
 
   String get formatted {
-    final parts = [
-      street,
-      number,
-      city,
-      zipcode,
-    ].where((p) => p.trim().isNotEmpty).join(', ');
+    final parts = [street, number, city, zipcode]
+        .where((p) => p.trim().isNotEmpty)
+        .join(', ');
     return parts.isEmpty ? 'No address on file' : parts;
   }
 }

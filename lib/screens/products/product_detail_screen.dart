@@ -54,8 +54,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 children: [
                   _buildBackBar(context),
                   Expanded(
-                      child:
-                          ErrorStateWidget(message: message, onRetry: _retry)),
+                    child: ErrorStateWidget(message: message, onRetry: _retry),
+                  ),
                 ],
               ),
             );
@@ -121,10 +121,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
                   const SizedBox(height: 20),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
-                      color: AppTheme.accent.withAlpha((0.15 * 255).round()),
+                      color: AppTheme.accent.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -141,20 +143,31 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Text(
                     product.title,
                     style: const TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.w700),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      const Icon(Icons.star_rounded,
-                          color: AppTheme.accent, size: 20),
+                      const Icon(
+                        Icons.star_rounded,
+                        color: AppTheme.accent,
+                        size: 20,
+                      ),
                       const SizedBox(width: 4),
-                      Text('${product.rating.rate}',
-                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                      Text(
+                        '${product.rating.rate}',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
                       const SizedBox(width: 4),
-                      Text('(${product.rating.count} reviews)',
-                          style: TextStyle(
-                              color: Colors.grey.shade600, fontSize: 13)),
+                      Text(
+                        '(${product.rating.count} reviews)',
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 13,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 16),
@@ -167,23 +180,28 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  const Text('Description',
-                      style:
-                          TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  const Text(
+                    'Description',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     product.description,
                     style: TextStyle(
-                        color: Colors.grey.shade700, fontSize: 14, height: 1.5),
+                      color: Colors.grey.shade700,
+                      fontSize: 14,
+                      height: 1.5,
+                    ),
                   ),
                   if (existingQty > 0) ...[
                     const SizedBox(height: 16),
                     Text(
                       '$existingQty already in your cart',
                       style: const TextStyle(
-                          color: AppTheme.success,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600),
+                        color: AppTheme.success,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                   const SizedBox(height: 100),
@@ -204,9 +222,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withAlpha((0.06 * 255).round()),
-              blurRadius: 12,
-              offset: const Offset(0, -4)),
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 12,
+            offset: const Offset(0, -4),
+          ),
         ],
       ),
       child: Row(
@@ -220,12 +239,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               children: [
                 IconButton(
                   icon: const Icon(Icons.remove, size: 18),
-                  onPressed:
-                      _quantity > 1 ? () => setState(() => _quantity--) : null,
+                  onPressed: _quantity > 1
+                      ? () => setState(() => _quantity--)
+                      : null,
                 ),
-                Text('$_quantity',
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w700, fontSize: 15)),
+                Text(
+                  '$_quantity',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
                 IconButton(
                   icon: const Icon(Icons.add, size: 18),
                   onPressed: () => setState(() => _quantity++),
@@ -237,9 +261,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           Expanded(
             child: ElevatedButton.icon(
               onPressed: () {
-                context
-                    .read<CartProvider>()
-                    .addProduct(product, quantity: _quantity);
+                context.read<CartProvider>().addProduct(
+                  product,
+                  quantity: _quantity,
+                );
                 Fluttertoast.showToast(msg: 'Added $_quantity to cart');
                 setState(() => _quantity = 1);
               },

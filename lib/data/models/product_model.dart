@@ -48,12 +48,12 @@ class Product {
   }
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'price': price,
-    'description': description,
-    'category': category,
-    'image': image,
-    'rating': rating.toJson(),
-  };
+        'id': id,
+        'title': title,
+        'price': price,
+        'description': description,
+        'category': category,
+        'image': image,
+        'rating': rating.toJson(),
+      };
 }
