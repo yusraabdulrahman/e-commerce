@@ -9,7 +9,7 @@ class AuthProvider extends ChangeNotifier {
   final AuthRepository _repository;
 
   AuthProvider({AuthRepository? repository})
-      : _repository = repository ?? AuthRepository();
+    : _repository = repository ?? AuthRepository();
 
   AuthStatus _status = AuthStatus.unknown;
   bool _isLoggingIn = false;
@@ -25,14 +25,16 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoadingProfile => _isLoadingProfile;
   String? get profileError => _profileError;
 
-  /// Called once at startup to silently restore a saved session.
   Future<void> restoreSession() async {
     final active = await _repository.hasActiveSession();
     _status = active ? AuthStatus.authenticated : AuthStatus.unauthenticated;
     notifyListeners();
   }
 
-  Future<bool> login({required String username, required String password}) async {
+  Future<bool> login({
+    required String username,
+    required String password,
+  }) async {
     _isLoggingIn = true;
     _loginError = null;
     notifyListeners();
